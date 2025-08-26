@@ -1,0 +1,32 @@
+server:
+  port: 8081
+adapters:
+  r2dbc:
+    host: "localhost"
+    port: 5432
+    database: "authentication"
+    schema: "public"
+    username: "securityApp"
+    password: "securityApp"
+spring:
+  sql:
+    init:
+      mode: "always"
+      platform: "postgres"
+  application:
+    name: "authentication"
+  devtools:
+    add-properties: false
+  profiles:
+    include: null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
