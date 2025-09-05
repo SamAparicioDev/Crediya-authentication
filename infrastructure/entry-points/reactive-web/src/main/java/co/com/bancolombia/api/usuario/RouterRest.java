@@ -12,8 +12,9 @@ import static org.springframework.web.reactive.function.server.RouterFunctions.r
 @Configuration
 public class RouterRest {
     @Bean
-    public RouterFunction<ServerResponse> routerFunction(UsuarioHandler handler) {
+    public RouterFunction<ServerResponse> usuarioRoutes(UsuarioHandler handler) {
         return route(GET("/api/usuario"), handler::listarUsuarios)
-                .andRoute(POST("/api/usuario"), handler::registrarUsuario);
+                .andRoute(POST("/api/usuario"), handler::registrarUsuario)
+                .andRoute(GET("/api/usuario/documento/{numeroDocumento}"), handler::obtenerUsuarioPorNumeroDocumento);
     }
 }

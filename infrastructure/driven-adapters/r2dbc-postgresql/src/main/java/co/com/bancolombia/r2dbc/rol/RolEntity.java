@@ -1,13 +1,17 @@
 package co.com.bancolombia.r2dbc.rol;
 
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Table;
 
-@Table(name = "rol")
+@Table("rol")
 @Data
 @NoArgsConstructor
+@Builder(toBuilder = true)
+@AllArgsConstructor
 public class RolEntity {
     @Id
     private Long id;

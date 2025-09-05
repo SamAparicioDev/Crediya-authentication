@@ -3,27 +3,30 @@ package co.com.bancolombia.api.usuario;
 import co.com.bancolombia.model.usuario.Usuario;
 
 public class UsuarioMapper {
-
-    public static Usuario toUsuario(UsuarioDTO request){
+    public static Usuario toUsuario(UsuarioDTO usuarioDTO) {
         return Usuario.builder()
-                .nombre(request.getNombre())
-                .apellido(request.getApellido())
-                .email(request.getEmail())
-                .documentoIdentidad(request.getDocumentoIdentidad())
-                .telefono(request.getTelefono())
-                .rolId(request.getRolId())
-                .salarioBase(request.getSalarioBase())
+                .documentoIdentidad(usuarioDTO.getDocumentoIdentidad())
+                .nombre(usuarioDTO.getNombre())
+                .apellido(usuarioDTO.getApellido())
+                .email(usuarioDTO.getEmail())
+                .salarioBase(usuarioDTO.getSalarioBase())
+                .rolId(usuarioDTO.getRolId())
+                .telefono(usuarioDTO.getTelefono())
+                .password(usuarioDTO.getPassword())
                 .build();
     }
 
-    public static UsuarioDTO toUsuarioDTO(Usuario usuario){
-        return UsuarioDTO.builder()
+    public static UsuarioResponse toUsuarioResponse(Usuario usuario) {
+        return UsuarioResponse.builder()
+                .documentoIdentidad(usuario.getDocumentoIdentidad())
                 .nombre(usuario.getNombre())
                 .apellido(usuario.getApellido())
                 .email(usuario.getEmail())
-                .documentoIdentidad(usuario.getDocumentoIdentidad())
-                .telefono(usuario.getTelefono())
+                .salarioBase(usuario.getSalarioBase())
                 .rolId(usuario.getRolId())
-                .salarioBase(usuario.getSalarioBase()).build();
+                .telefono(usuario.getTelefono())
+                .id(usuario.getId())
+                .build();
     }
+
 }

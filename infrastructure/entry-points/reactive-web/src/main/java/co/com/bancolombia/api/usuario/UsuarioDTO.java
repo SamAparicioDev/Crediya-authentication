@@ -1,5 +1,6 @@
 package co.com.bancolombia.api.usuario;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,4 +18,6 @@ public class UsuarioDTO {
     private String telefono;
     private Long rolId;
     private Double salarioBase;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String password;
 }

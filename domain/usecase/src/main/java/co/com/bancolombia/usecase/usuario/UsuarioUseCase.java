@@ -22,6 +22,10 @@ public class UsuarioUseCase {
         return usuarioRepository.findAllUsers();
     }
 
+    public Mono<Usuario> obtenerUsuarioPorDocumento(Long documento) {
+        return usuarioRepository.findByDocumento(documento);
+    }
+
     public Mono<Usuario> validarUsuario(Usuario usuario) {
        if(usuario.getNombre() == null || usuario.getNombre().isEmpty() || usuario.getNombre().isBlank()){
            throw new CampoVacioUsuarioException("El campo nombre no puede estar vacio");

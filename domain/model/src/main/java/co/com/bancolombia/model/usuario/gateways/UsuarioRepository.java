@@ -8,4 +8,6 @@ public interface UsuarioRepository {
      Flux<Usuario> findAllUsers();
      Mono<Usuario> saveUser(Usuario user);
      Mono<Boolean> existsByEmail(String email);
+     Mono<Usuario> findByDocumento(Long documento);
+     Mono<Usuario> findByEmail(String email);
 }
