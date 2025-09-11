@@ -1,6 +1,6 @@
 package co.com.bancolombia.model.rol;
 import lombok.*;
-//import lombok.NoArgsConstructor;
+import lombok.NoArgsConstructor;
 
 
 @Getter

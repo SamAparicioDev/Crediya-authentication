@@ -13,8 +13,7 @@ import java.util.logging.Logger;
 public class AuthUseCase {
     private final AuthRepository authRepository;
     private final UsuarioRepository usuarioRepository;
-    private final RolRepository rolRepository;
-    private final Logger log4j;
+
 
     public Mono<String> login(Auth auth) {
         return usuarioRepository.findByEmail(auth.getEmail())

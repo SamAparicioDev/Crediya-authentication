@@ -13,20 +13,24 @@ import org.springframework.security.web.server.SecurityWebFilterChain;
 @Configuration
 public class SecurityConfig {
     @Bean
-    public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http,
-                                                         JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter) {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers("/api/login").permitAll()
-                        .pathMatchers(HttpMethod.POST, "/api/usuario").hasAnyRole("Administrador", "Asesor")
-                        .pathMatchers(HttpMethod.POST, "/api/usuario/documento/**").authenticated()
+                        .pathMatchers("/swagger-ui/**", "/v3/api-docs/**", "/webjars/**", "/favicon.ico").permitAll()
+                        .pathMatchers(HttpMethod.POST, "/api/usuario").hasAnyRole("ADMINISTRADOR","ASESOR")
+                        .pathMatchers(HttpMethod.GET, "/api/usuario/documento/**").authenticated()
                         .anyExchange().authenticated()
                 )
                 .addFilterAt(jwtAuthenticationFilter, SecurityWebFiltersOrder.AUTHENTICATION)
                 .formLogin(ServerHttpSecurity.FormLoginSpec::disable)
                 .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)
-                .build();
+                .headers(headers -> headers
+                        .contentSecurityPolicy(csp -> csp
+                                .policyDirectives("default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'")
+                        )
+                )                .build();
     }
     @Bean
     public ReactiveAuthenticationManager authenticationManager(CustomUserDetails customerUserDetail) {

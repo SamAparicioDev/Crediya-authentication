@@ -1,8 +1,5 @@
 package co.com.bancolombia.model.usuario;
-import co.com.bancolombia.model.rol.Rol;
 import lombok.*;
-//import lombok.NoArgsConstructor;
-
 
 @Getter
 @Setter

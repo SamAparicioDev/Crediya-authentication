@@ -27,7 +27,6 @@ public class LoginAuthAdapter implements AuthRepository {
                 )
         ).flatMap(authentication -> {
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-
             return usuarioRepository.findByEmail(userDetails.getUsername())
                     .map(usuario -> {
                         List<String> roles = userDetails.getAuthorities()
@@ -44,8 +43,4 @@ public class LoginAuthAdapter implements AuthRepository {
         });
     }
 
-    @Override
-    public boolean validateToken(String token) {
-        return false;
-    }
 }

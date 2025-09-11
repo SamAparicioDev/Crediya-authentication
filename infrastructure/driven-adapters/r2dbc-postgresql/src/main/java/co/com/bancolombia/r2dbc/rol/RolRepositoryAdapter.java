@@ -19,4 +19,10 @@ public class RolRepositoryAdapter extends ReactiveAdapterOperations<Rol, RolEnti
         return rolEntityRepository.findById(id)
                 .map(rolEntity -> mapper.map(rolEntity, Rol.class));
     }
+
+    @Override
+    public Mono<Rol> saveRol(Rol rol) {
+        return rolEntityRepository.save(mapper.map(rol, RolEntity.class))
+                .map(rolEntity -> mapper.map(rolEntity, Rol.class));
+    }
 }

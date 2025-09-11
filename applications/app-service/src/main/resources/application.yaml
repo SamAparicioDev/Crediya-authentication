@@ -2,7 +2,7 @@ server:
   port: 8081
 adapters:
   r2dbc:
-    host: "localhost"
+    host: "db_authentication"
     port: 5432
     database: "authentication"
     schema: "public"
@@ -32,5 +32,7 @@ cors:
   allowed-origins: "http://localhost:4200,http://localhost:8080"
 
 jwt:
-  expiration: ${jwt.expiration}
-  secret: ${jwt.secret}
+  expiration: ${EXPIRATION}
+  secret: ${SECRET}
+
+

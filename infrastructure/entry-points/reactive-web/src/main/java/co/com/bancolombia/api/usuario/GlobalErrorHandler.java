@@ -1,4 +1,4 @@
-package co.com.bancolombia.infrastructure.handler;
+package co.com.bancolombia.api.usuario;
 
 import co.com.bancolombia.usecase.usuario.exceptions.CampoMalformadoException;
 import co.com.bancolombia.usecase.usuario.exceptions.CampoVacioUsuarioException;

@@ -25,10 +25,12 @@ public class JwtAuthenticationFilter implements WebFilter {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
-        if (request.getPath().value().startsWith("/api/login")) {
+        if (request.getPath().value().startsWith("/api/login") || request.getPath().value().startsWith("/swagger-ui")
+                || request.getPath().value().startsWith("/v3/api-docs")
+                || request.getPath().value().startsWith("/webjars")
+                || request.getPath().value().startsWith("/favicon.ico")) {
             return chain.filter(exchange);
         }
-
         String authHeader = request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {

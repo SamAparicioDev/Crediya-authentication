@@ -1,0 +1,68 @@
+services:
+  db_authentication:
+    image: postgres:15-alpine3.22
+    container_name: authentication-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: securityApp
+      POSTGRES_PASSWORD: securityApp
+      POSTGRES_DB: authentication
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  authentication-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: authentication-service:latest
+    container_name: authentication-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SPRING_R2DBC_URL: r2dbc:postgresql://db_authentication:5432/authentication
+      SPRING_R2DBC_USERNAME: securityApp
+      SPRING_R2DBC_PASSWORD: securityApp
+    ports:
+      - "8081:8081"
+    depends_on:
+      - db_authentication
+  db_solicitud:
+    image: postgres:15-alpine3.22
+    container_name: solicitud-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: securityApp
+      POSTGRES_PASSWORD: securityApp
+      POSTGRES_DB: solicitud
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data_solicitud:/var/lib/postgresql/data
+
+  solicitudes-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: solicitudes-service:latest
+    container_name: solicitudes-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SPRING_R2DBC_URL: r2dbc:postgresql://db_solicitud:5432/solicitud
+      SPRING_R2DBC_USERNAME: securityApp
+      SPRING_R2DBC_PASSWORD: securityApp
+      AWS_REGION: us-east-2
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db_solicitud
+      - authentication-service
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+volumes:
+  db_data:
+  db_data_solicitud:

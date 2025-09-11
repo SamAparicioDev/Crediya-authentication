@@ -6,21 +6,18 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
 import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
+
 import java.util.Date;
 import java.util.List;
 
 @Component
 public class JwtUtils {
-
     private final SecretKey secretKey;
     private final long expiration;
 
     public JwtUtils(@Value("${jwt.secret}") String secret,
                     @Value("${jwt.expiration}") long expiration) {
-
         this.secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
         this.expiration = expiration;
     }
@@ -44,8 +41,6 @@ public class JwtUtils {
         }
     }
 
-
-    /** Extrae los claims */
     public Claims parseClaims(String token) {
         return Jwts.parser()
                 .verifyWith(secretKey)

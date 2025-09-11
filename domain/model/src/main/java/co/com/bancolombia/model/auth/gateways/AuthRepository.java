@@ -6,5 +6,4 @@ import reactor.core.publisher.Mono;
 
 public interface AuthRepository {
     Mono<String> login(Auth auth);
-    boolean validateToken(String token);
 }

@@ -1,5 +1,4 @@
-package rol;
-
+package co.com.bancolombia.usecase.usuario;
 
 import co.com.bancolombia.model.rol.Rol;
 import co.com.bancolombia.model.rol.gateways.RolRepository;
@@ -8,9 +7,10 @@ import reactor.core.publisher.Mono;
 
 @RequiredArgsConstructor
 public class RolUseCase {
+
     private final RolRepository rolRepository;
 
-    public Mono<Rol> findById(Long id) {
-        return rolRepository.findById(id);
+    public Mono<Rol> guardarRol(Rol rol){
+        return rolRepository.saveRol(rol);
     }
- }
+}

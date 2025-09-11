@@ -17,7 +17,6 @@ public class AuthHandler {
     private final AuthUseCase authUseCase;
 
     public Mono<ServerResponse> login(ServerRequest request) {
-        log.info("Hola");
         return request.bodyToMono(Auth.class)
                 .flatMap(authUseCase::login)
                 .flatMap(token -> ServerResponse.ok()

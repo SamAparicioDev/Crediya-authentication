@@ -4,6 +4,7 @@ import co.com.bancolombia.model.auth.gateways.AuthRepository;
 import co.com.bancolombia.model.rol.gateways.RolRepository;
 import co.com.bancolombia.model.usuario.gateways.UsuarioRepository;
 import auth.AuthUseCase;
+import co.com.bancolombia.usecase.usuario.RolUseCase;
 import co.com.bancolombia.usecase.usuario.UsuarioUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -25,10 +26,13 @@ public class UseCasesConfig {
         }
 
         @Bean
-    public AuthUseCase authUseCase(AuthRepository authRepository, UsuarioRepository usuarioRepository,
-                                   RolRepository rolRepository,
-                                   Logger log4j){
-            return new AuthUseCase(authRepository, usuarioRepository, rolRepository, log4j);
+    public AuthUseCase authUseCase(AuthRepository authRepository, UsuarioRepository usuarioRepository){
+            return new AuthUseCase(authRepository, usuarioRepository);
+        }
+
+        @Bean
+        public RolUseCase rolUseCase(RolRepository rolRepository){
+            return new RolUseCase(rolRepository);
         }
 
         @Bean
